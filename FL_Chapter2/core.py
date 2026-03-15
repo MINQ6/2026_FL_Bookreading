@@ -20,3 +20,7 @@ class Calculator:
             raise ValueError("0으로 나눌 수 없음")
         self.result /= value
         return self.result
+
+    # 디버깅을 위한 출력
+    def debug_print(self) -> None:
+        print(f"Current result: {self.result}")
