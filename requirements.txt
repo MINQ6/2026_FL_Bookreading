@@ -1,0 +1,18 @@
+
+torch==1.12.1
+torchvision==0.13.1
+matplotlib
+pandas
+numpy==1.23.5
+scikit-learn
+seaborn
+
+opencv-python
+urllib3==1.26.14
+
+scipy==1.13.1
+tqdm==4.67.1
+omegaconf==2.3.0
+# pip install --index-url https://download.pytorch.org/whl/cu113 torch==1.12.1 torchvision==0.13.1 --upgrade
+ipykernel
+# python -m ipykernel install --user --name=fl_venv

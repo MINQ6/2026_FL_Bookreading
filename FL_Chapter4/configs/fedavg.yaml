@@ -1,0 +1,46 @@
+# 경로 먼저 세팅
+
+data_root_dir: /home/data/2025_UNI_Dataset
+data_dir: ${data_root_dir}/${dataset_name}
+
+result_root_dir: Results
+experiment_dir: ${result_root_dir}/${experiment_name}
+model_dir: ${experiment_dir}/models
+log_dir: ${experiment_dir}/logs
+output_dir: ${experiment_dir}/outputs
+client_data_dir: ${experiment_dir}/client_data
+
+client_id: 1  # 각 클라이언트가 실행될 때마다 다르게 설정되어야 함.
+client_log_path : ${log_dir}/client_${client_id}.log
+server_log_path : ${log_dir}/server.log
+exp_log_path: ${log_dir}/experiment.log
+client_data_path : ${client_data_dir}/client_data.pkl
+client_selection_path : ${client_data_dir}/client_selection.pkl
+
+
+# 실험 세팅
+dataset_name: cifar10
+dirichlet_alpha: 100.0
+aggregation_func_name: fedavg
+model_name: resnet18
+num_clients: 10
+client_selection_ratio: 1.0
+seed: 2026
+experiment_name: ${dataset_name}/Dirichlet_${dirichlet_alpha}/${aggregation_func_name}/${model_name}/${num_clients}_Clients/Selection_${client_selection_ratio}/Seed_${seed}
+num_workers: 4
+eval_interval: 1
+device: cuda:0
+remove_source: true
+
+# 학습 하이퍼파라미터 세팅
+training: # 이 구조는 dictionary 형태로 저장되어 불러오게 됨.
+  num_global_rounds: 50
+  clients_per_round: 5
+  local_epochs: 1
+  batch_size: 32
+  test_batch_size: 256
+  loss_fn: cross_entropy
+  optimizer: sgd
+  learning_rate: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
